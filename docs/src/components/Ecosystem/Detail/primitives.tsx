@@ -4,16 +4,12 @@
 import Link from '@docusaurus/Link';
 import {Box, Typography} from '@wso2/oxygen-ui';
 import {ArrowUpRight, Check, Copy} from '@wso2/oxygen-ui-icons-react';
-import {Highlight, themes} from 'prism-react-renderer';
+import {Highlight} from 'prism-react-renderer';
 import {JSX, KeyboardEvent, MutableRefObject, ReactNode, useEffect, useId, useRef, useState} from 'react';
 import {useCyan, useInk} from './theme';
 import useIsDarkMode from '@site/src/hooks/useIsDarkMode';
 import type {EcosystemCode, EcosystemCta} from '@site/src/types/ecosystem';
-
-// Same Prism themes docusaurus.config.ts configures for the docs site's own `@theme/CodeBlock`
-// (`prism.theme` / `prism.darkTheme`), so a code block here and one in an .mdx doc are
-// highlighted identically rather than looking like two different systems.
-const CODE_THEME = {light: themes.nightOwlLight, dark: themes.nightOwl};
+import {CODE_THEME} from '@site/src/utils/codeTheme';
 
 /** Small uppercase pill used for statuses, tags, and table badges. */
 export function Pill({label, colour, filled = false}: {label: string; colour: string; filled?: boolean}): JSX.Element {

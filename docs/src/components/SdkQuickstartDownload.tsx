@@ -4,12 +4,11 @@
 import {useActiveVersion, useDocsPreferredVersion, useLatestVersion} from '@docusaurus/plugin-content-docs/client';
 import {useBaseUrlUtils} from '@docusaurus/useBaseUrl';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
-import {Button, styled} from '@wso2/oxygen-ui';
-import {DownloadIcon, Sparkles} from '@wso2/oxygen-ui-icons-react';
+import {styled} from '@wso2/oxygen-ui';
+import {Check, Copy, DownloadIcon} from '@wso2/oxygen-ui-icons-react';
 import React, {useEffect, useState} from 'react';
 import type {ReactNode} from 'react';
 import type {DocusaurusProductConfig} from '@site/docusaurus.product.config';
-import GradientBorderButton from '@site/src/components/GradientBorderButton';
 
 interface SdkReleaseAsset {
   downloadUrl: string;
@@ -46,12 +45,12 @@ interface SdkQuickstartDownloadProps {
    */
   sample?: string;
   /**
-   * The package the sample is wired with, shown as "prewired with ...". Defaults to the release's package
+   * The package the sample is wired with, shown as "uses ...". Defaults to the release's package
    * name, which suits SDK releases; a sample's release name is not a package, so pass one for samples.
    */
   prewiredWith?: string;
   /**
-   * The framework logo to show in the icon badge, e.g. `<ReactLogo size={22} />`.
+   * The framework logo to show beside the sample, e.g. `<ReactLogo size={22} />`.
    */
   icon?: ReactNode;
   /**
@@ -81,57 +80,72 @@ const Callouts = styled('div')({
 
 const Callout = styled('div')({
   alignItems: 'center',
-  background:
-    'linear-gradient(90deg, color-mix(in srgb, var(--oxygen-palette-primary-main) 10%, transparent) 0%, transparent 70%)',
-  border: '1px solid color-mix(in srgb, var(--oxygen-palette-primary-main) 24%, transparent)',
-  borderRadius: '0.75rem',
+  background: 'var(--oxygen-palette-background-default)',
+  border: '1px solid var(--docs-card-border)',
+  borderRadius: '10px',
   display: 'flex',
   flexWrap: 'wrap',
-  gap: '1.1rem',
-  padding: '1.1rem 1.25rem',
+  gap: '0.875rem 1rem',
+  padding: '1rem 1.25rem',
 });
 
-const IconBadge = styled('span')({
-  alignItems: 'center',
-  background: 'rgb(var(--oxygen-palette-primary-mainChannel) / 0.12)',
-  borderRadius: '0.625rem',
+const Logo = styled('span')({
   display: 'inline-flex',
   flexShrink: 0,
-  height: '2.375rem',
-  justifyContent: 'center',
-  width: '2.375rem',
 });
 
 const CardBody = styled('div')({
   display: 'flex',
-  flex: '1 1 auto',
+  flex: '1 1 14rem',
   flexDirection: 'column',
-  gap: '0.25rem',
   minWidth: 0,
 });
 
 const CardTitle = styled('div')({
-  color: 'var(--ifm-color-emphasis-900)',
-  fontSize: '0.95rem',
+  color: 'var(--ifm-font-color-base)',
+  fontSize: '0.9375rem',
   fontWeight: 600,
+  lineHeight: '1.5rem',
 });
 
 const CardMeta = styled('div')({
   alignItems: 'center',
-  color: 'var(--ifm-color-emphasis-600)',
+  color: 'color-mix(in srgb, var(--ifm-font-color-base) 72%, transparent)',
   display: 'flex',
   flexWrap: 'wrap',
-  fontFamily: 'var(--ifm-font-family-monospace)',
-  fontSize: '0.75rem',
-  gap: '0.5rem',
+  fontSize: '0.875rem',
+  gap: '0 0.5rem',
+  lineHeight: '1.375rem',
 });
 
-const Actions = styled('div')({
+const actionStyles = {
   alignItems: 'center',
-  display: 'flex',
+  border: '1px solid transparent',
+  borderRadius: '8px',
+  cursor: 'pointer',
+  display: 'inline-flex',
   flexShrink: 0,
-  flexWrap: 'wrap',
-  gap: '0.75rem',
+  fontFamily: 'inherit',
+  fontSize: '0.875rem',
+  fontWeight: 600,
+  gap: '0.5rem',
+  lineHeight: '1.25rem',
+  padding: '0.4375rem 0.875rem',
+  whiteSpace: 'nowrap',
+} as const;
+
+const CopyButton = styled('button')({
+  ...actionStyles,
+  background: 'var(--ifm-font-color-base)',
+  color: 'var(--oxygen-palette-background-default)',
+  '&:hover': {opacity: 0.86},
+});
+
+const DownloadLink = styled('a')({
+  ...actionStyles,
+  borderColor: 'var(--docs-card-border)',
+  '&, &:hover': {color: 'var(--ifm-font-color-base)', textDecoration: 'none'},
+  '&:hover': {borderColor: 'color-mix(in srgb, var(--ifm-font-color-base) 34%, transparent)'},
 });
 
 /**
@@ -218,62 +232,37 @@ export default function SdkQuickstartDownload({
     <Callouts>
       {promptFlow && (
         <Callout>
-          <IconBadge aria-hidden="true">
-            <Sparkles size={20} />
-          </IconBadge>
           <CardBody>
-            <CardTitle>Let your AI editor wire this up for you</CardTitle>
-            <CardMeta>
-              <span>paste into Claude Code, Cursor, Copilot, etc.</span>
-            </CardMeta>
+            <CardTitle>Set this up with your AI coding agent</CardTitle>
+            <CardMeta>Copy a ready-made prompt for Claude Code, Cursor, Copilot, and others.</CardMeta>
           </CardBody>
-          <Actions>
-            <GradientBorderButton
-              onClick={() => void handleCopyPrompt()}
-              disabled={copyState === 'copying'}
-              startIcon={<Sparkles size={14} />}
-            >
-              {copyState === 'copied' ? 'Copied!' : 'Copy prompt'}
-            </GradientBorderButton>
-          </Actions>
+          <CopyButton type="button" onClick={() => void handleCopyPrompt()} disabled={copyState === 'copying'}>
+            {copyState === 'copied' ? <Check size={16} /> : <Copy size={16} />}
+            {copyState === 'copied' ? 'Copied' : 'Copy prompt'}
+          </CopyButton>
         </Callout>
       )}
       {asset && (
         <Callout>
-          <IconBadge aria-hidden="true">{icon}</IconBadge>
+          {icon && <Logo aria-hidden="true">{icon}</Logo>}
           <CardBody>
-            <CardTitle>Skip the setup, run the sample app instead</CardTitle>
+            <CardTitle>{promptFlow ? 'Or run the finished sample app' : 'Run the finished sample app'}</CardTitle>
             <CardMeta>
               <span>{asset.sizeLabel}</span>
               {packageName && (
                 <>
                   <span aria-hidden="true">&middot;</span>
                   <span>
-                    prewired with <code>{packageName}</code>
+                    uses <code>{packageName}</code>
                   </span>
                 </>
               )}
             </CardMeta>
           </CardBody>
-          <Actions>
-            <Button
-              variant="outlined"
-              href={asset.downloadUrl}
-              target="_blank"
-              rel="noreferrer"
-              endIcon={<DownloadIcon size={16} />}
-              sx={{
-                borderRadius: '999px',
-                flexShrink: 0,
-                fontWeight: 600,
-                px: 2.5,
-                py: 1,
-                textTransform: 'none',
-              }}
-            >
-              Download sample
-            </Button>
-          </Actions>
+          <DownloadLink href={asset.downloadUrl} target="_blank" rel="noreferrer">
+            <DownloadIcon size={16} />
+            Download sample
+          </DownloadLink>
         </Callout>
       )}
     </Callouts>

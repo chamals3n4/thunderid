@@ -1,0 +1,45 @@
+/* Copyright 2026 The ThunderID Authors */
+/* SPDX-License-Identifier: Apache-2.0 */
+
+.footer {
+  align-items: center;
+  background: var(--oxygen-palette-background-default);
+  border-top: 1px solid color-mix(in srgb, var(--ifm-font-color-base) 12%, transparent);
+  color: color-mix(in srgb, var(--ifm-font-color-base) 66%, transparent);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 0.75rem;
+  gap: 0.5rem 2rem;
+  justify-content: space-between;
+  line-height: 1.25rem;
+  padding: 0.875rem 2rem;
+}
+
+.legal {
+  margin: 0;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+}
+
+.footer a {
+  color: inherit;
+}
+
+.footer a:hover {
+  color: var(--ifm-font-color-base);
+}
+
+.legal a {
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+}
+
+@media (max-width: 996px) {
+  .footer {
+    padding: 1.25rem 1rem;
+  }
+}

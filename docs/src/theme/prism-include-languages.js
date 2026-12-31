@@ -1,8 +1,13 @@
 // Copyright 2026 The ThunderID Authors
 // SPDX-License-Identifier: Apache-2.0
 
+import includeAdditionalLanguages from '@theme-original/prism-include-languages';
+
 // Based on https://github.com/PrismJS/prism/pull/3418
 export default function prismIncludeLanguages(PrismObject) {
+  // Loads `prism.additionalLanguages` from docusaurus.config.ts.
+  includeAdditionalLanguages(PrismObject);
+
   // Vue SFC: extends HTML markup with Vue template directives and interpolation
   PrismObject.languages.vue = PrismObject.languages.extend('markup', {});
 
@@ -53,4 +58,5 @@ export default function prismIncludeLanguages(PrismObject) {
       alias: 'operator',
     },
   };
+  PrismObject.languages.env = PrismObject.languages.dotenv;
 }

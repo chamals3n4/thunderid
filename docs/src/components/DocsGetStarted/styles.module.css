@@ -1,0 +1,162 @@
+/* Copyright 2026 The ThunderID Authors */
+/* SPDX-License-Identifier: Apache-2.0 */
+
+.page {
+  --home-line: color-mix(in srgb, var(--ifm-font-color-base) 12%, transparent);
+  --home-muted: color-mix(in srgb, var(--ifm-font-color-base) 72%, transparent);
+
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  padding-top: 1rem;
+}
+
+.title {
+  font-size: 2.25rem;
+  line-height: 1.2;
+  margin: 0 0 0.5rem;
+}
+
+.lead {
+  color: var(--home-muted);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.page .heading {
+  /* Clears the navbar and the sticky version banner. */
+  scroll-margin-top: calc(var(--ifm-navbar-height) + 6rem);
+  font-size: var(--ifm-h2-font-size);
+  line-height: 1.75rem;
+  margin: 0 0 0.75rem;
+}
+
+.rows,
+.destinations {
+  border-top: 1px solid var(--home-line);
+}
+
+.row {
+  border-bottom: 1px solid var(--home-line);
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: minmax(12.5rem, 24%) minmax(0, 1fr);
+  padding: 1rem 0;
+}
+
+.page .rowTitle {
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.5rem;
+  margin: 0;
+}
+
+.description {
+  color: var(--home-muted);
+  display: block;
+  font-size: 0.875rem;
+  line-height: 1.375rem;
+  margin: 0;
+}
+
+.quickstarts,
+.destinations {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.quickstarts {
+  display: grid;
+  gap: 0.125rem;
+  /* At most five per row. */
+  grid-template-columns: repeat(auto-fill, minmax(max(8.25rem, 18%), 1fr));
+}
+
+.quickstarts li,
+.destinations li {
+  margin: 0;
+}
+
+.quickstart {
+  align-items: center;
+  border-radius: 6px;
+  color: var(--ifm-font-color-base);
+  display: flex;
+  font-size: 0.875rem;
+  font-weight: 500;
+  gap: 0.5rem;
+  line-height: 1.25rem;
+  padding: 0.375rem 0.5rem;
+  transition: background 0.15s ease;
+  white-space: nowrap;
+}
+
+.quickstart:hover {
+  background: color-mix(in srgb, var(--ifm-font-color-base) 6%, transparent);
+  color: var(--ifm-font-color-base);
+  text-decoration: none;
+}
+
+.logo {
+  display: inline-flex;
+  flex-shrink: 0;
+  height: 18px;
+  width: 18px;
+}
+
+.logo svg,
+.logo img {
+  height: 100%;
+  width: 100%;
+}
+
+.columns {
+  display: grid;
+  gap: 3rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.destination {
+  border-bottom: 1px solid var(--home-line);
+  color: var(--ifm-font-color-base);
+  display: block;
+  padding: 0.75rem 0;
+}
+
+.destination:hover {
+  color: var(--ifm-font-color-base);
+  text-decoration: none;
+}
+
+.destinationTitle {
+  display: block;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.5rem;
+}
+
+.destination:hover .destinationTitle {
+  color: var(--ifm-color-primary);
+}
+
+@media (max-width: 768px) {
+  .title {
+    font-size: 1.875rem;
+  }
+
+  .row {
+    gap: 0.5rem;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .quickstarts {
+    margin-left: -0.5rem;
+  }
+
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

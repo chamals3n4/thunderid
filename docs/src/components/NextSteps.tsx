@@ -7,8 +7,8 @@ import {ReactNode} from 'react';
 /* ─── NextStepsCard ───────────────────────────────────────────────────────── */
 
 interface NextStepsCardProps {
-  title: string;
-  description?: string;
+  title: ReactNode;
+  description?: ReactNode;
   href: string;
   step?: number;
   cta?: string;
@@ -22,18 +22,17 @@ export function NextStepsCard({
   cta = undefined,
 }: NextStepsCardProps) {
   const isExternal = href.startsWith('http');
-  const ctaLabel = cta ?? `Go to ${title}`;
 
   return (
     <Link
       to={href}
       {...(isExternal ? {target: '_blank', rel: 'noopener noreferrer'} : {})}
-      style={{textDecoration: 'none', display: 'block'}}
+      className="next-steps-link"
     >
       <div className="next-steps-card">
-        <span className="next-steps-card__title">{step != null ? `Step ${step} → ${title}` : title}</span>
+        <span className="next-steps-card__title">{step != null && `Step ${step} → `}{title}</span>
         {description && <span className="next-steps-card__desc">{description}</span>}
-        <span className="next-steps-card__cta">{ctaLabel} →</span>
+        <span className="next-steps-card__cta">{cta ?? <>Go to {title}</>} →</span>
       </div>
     </Link>
   );

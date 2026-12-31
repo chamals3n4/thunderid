@@ -38,7 +38,8 @@ const sidebars: SidebarsConfig = {
     {
       type: 'doc',
       id: 'index',
-      label: 'Home',
+      label: 'Overview',
+      key: 'docs-overview',
       className: 'sidebar-doc-home',
     },
     // Introduction Section

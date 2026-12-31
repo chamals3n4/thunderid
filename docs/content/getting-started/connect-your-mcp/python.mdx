@@ -417,19 +417,7 @@ Claude Code only sees the tools your token's scopes allow, the same as Inspector
 
 ## What's Next
 
-<div style={{display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1rem', marginTop: '1.5rem'}}>
-  <a href="../../../use-cases/ai-agents/mcp-authorization/overview" style={{textDecoration: 'none', color: 'inherit'}}>
-    <div style={{border: '1px solid var(--ifm-color-emphasis-300)', borderRadius: '10px', padding: '1.25rem', cursor: 'pointer'}}>
-      <div style={{fontSize: '1rem', fontWeight: '700', marginBottom: '0.4rem'}}>Securing MCP</div>
-      <div style={{fontSize: '0.875rem', color: 'var(--ifm-color-emphasis-700)', marginBottom: '0.75rem'}}>Authorization patterns for MCP servers, audience binding, and AuthZEN policy decisions.</div>
-      <div style={{fontSize: '0.875rem', color: 'var(--ifm-color-primary)', fontWeight: 600}}>MCP Authorization →</div>
-    </div>
-  </a>
-  <a href="../../../working-with-ai/mcp-server" style={{textDecoration: 'none', color: 'inherit'}}>
-    <div style={{border: '1px solid var(--ifm-color-emphasis-300)', borderRadius: '10px', padding: '1.25rem', cursor: 'pointer'}}>
-      <div style={{fontSize: '1rem', fontWeight: '700', marginBottom: '0.4rem'}}><ProductName /> MCP Server</div>
-      <div style={{fontSize: '0.875rem', color: 'var(--ifm-color-emphasis-700)', marginBottom: '0.75rem'}}>Manage <ProductName /> itself, applications, flows, and users, from AI tools.</div>
-      <div style={{fontSize: '0.875rem', color: 'var(--ifm-color-primary)', fontWeight: 600}}>MCP Server Guide →</div>
-    </div>
-  </a>
-</div>
+<NextSteps>
+  <NextStepsCard title="Securing MCP" href="../../../use-cases/ai-agents/mcp-authorization/overview" description="Authorization patterns for MCP servers, audience binding, and AuthZEN policy decisions." cta="MCP Authorization" />
+  <NextStepsCard title={<><ProductName /> MCP Server</>} href="../../../working-with-ai/mcp-server" description={<>Manage <ProductName /> itself, applications, flows, and users, from AI tools.</>} cta="MCP Server Guide" />
+</NextSteps>

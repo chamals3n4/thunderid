@@ -23,14 +23,11 @@ const ICON_SIZE = 18;
 const ICON_CONTAINER_SIZE = 34;
 
 const SectionCard = styled('div')({
-  background: 'var(--oxygen-palette-background-paper)',
-  border: '1px solid var(--ifm-color-emphasis-200)',
+  background: 'var(--oxygen-palette-background-default)',
+  border: '1px solid var(--docs-card-border)',
   borderRadius: '0.875rem',
   height: '100%',
   padding: '1.5rem',
-  '[data-theme="dark"] &': {
-    borderColor: 'rgba(255, 255, 255, 0.09)',
-  },
 });
 
 const iconContainerSx = {

@@ -60,7 +60,8 @@ function useFullBleed<T extends HTMLElement>() {
         el.style.marginTop = '0';
         const rect = el.getBoundingClientRect();
         el.style.marginLeft = `${-rect.left}px`;
-        el.style.marginRight = `${rect.right - window.innerWidth}px`;
+        // clientWidth, unlike innerWidth, leaves out the vertical scrollbar.
+        el.style.marginRight = `${rect.right - document.documentElement.clientWidth}px`;
 
         // The doc content column has its own top padding before this element (breadcrumb
         // spacing etc.), which otherwise leaves a gap between the sticky navbar and the

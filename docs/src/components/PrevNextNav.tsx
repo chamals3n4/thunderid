@@ -42,14 +42,13 @@ export default function PrevNextNav({
           sx={{
             p: 2.25,
             border: '1px solid',
-            borderColor: isLight ? 'rgba(0,0,0,0.07)' : 'rgba(255,255,255,0.07)',
+            borderColor: 'var(--docs-card-border)',
             borderRadius: '12px',
-            bgcolor: isLight ? 'rgba(0,0,0,0.02)' : 'rgba(255,255,255,0.02)',
-            transition: 'all 0.2s ease',
+            bgcolor: 'background.default',
+            transition: 'border-color 0.2s ease',
             textDecoration: 'none',
             '&:hover': {
-              borderColor: 'rgba(54,136,255,0.35)',
-              bgcolor: 'rgba(54,136,255,0.04)',
+              borderColor: 'primary.main',
               textDecoration: 'none',
             },
           }}
@@ -84,15 +83,14 @@ export default function PrevNextNav({
           sx={{
             p: 2.25,
             border: '1px solid',
-            borderColor: isLight ? 'rgba(0,0,0,0.07)' : 'rgba(255,255,255,0.07)',
+            borderColor: 'var(--docs-card-border)',
             borderRadius: '12px',
-            bgcolor: isLight ? 'rgba(0,0,0,0.02)' : 'rgba(255,255,255,0.02)',
+            bgcolor: 'background.default',
             textAlign: {sm: 'right'},
-            transition: 'all 0.2s ease',
+            transition: 'border-color 0.2s ease',
             textDecoration: 'none',
             '&:hover': {
-              borderColor: 'rgba(54,136,255,0.35)',
-              bgcolor: 'rgba(54,136,255,0.04)',
+              borderColor: 'primary.main',
               textDecoration: 'none',
             },
           }}

@@ -4,12 +4,12 @@
 import type {Options as DocsOptions} from '@docusaurus/plugin-content-docs';
 import type * as Preset from '@docusaurus/preset-classic';
 import type {Config} from '@docusaurus/types';
-import {themes as prismThemes} from 'prism-react-renderer';
 import productConfig from './docusaurus.product.config';
 import ecosystemPlugin from './plugins/ecosystemPlugin';
 import personaPlugin from './plugins/personaPlugin';
 import rehypeProductName from './plugins/rehypeProductName';
 import webpackPlugin from './plugins/webpackPlugin';
+import {CODE_THEME} from './src/utils/codeTheme';
 
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
@@ -441,8 +441,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       copyright: `Copyright © ${new Date().getFullYear()} ${productConfig.project.name}.`,
     },
     prism: {
-      theme: prismThemes.nightOwlLight,
-      darkTheme: prismThemes.nightOwl,
+      theme: CODE_THEME.light,
+      darkTheme: CODE_THEME.dark,
+      // Languages used in the docs that prism-react-renderer does not bundle.
+      additionalLanguages: ['bash', 'json', 'dart', 'http', 'powershell', 'properties', 'ruby', 'nginx', 'java', 'groovy'],
     },
     docsearch: {
       appId: 'PML8PAKD9O',
